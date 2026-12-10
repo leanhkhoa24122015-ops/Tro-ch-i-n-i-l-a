@@ -1,44 +1,54 @@
-index.html
 
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trò chơi Núi lửa</title>
+    <title>Trò chơi Bí mật Núi lửa</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            padding: 30px;
+            padding: 30px 15px;
             background-color: #fff3e0;
+            margin: 0;
         }
 
         .card {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
-            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
             max-width: 500px;
+            margin: 20px auto;
+        }
+
+        h2 {
+            color: #d84315;
         }
 
         img {
             width: 100%;
-            height: 200px;
+            height: 220px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 15px;
         }
 
+        #question {
+            font-size: 17px;
+            line-height: 1.6;
+            min-height: 55px;
+        }
+
         button {
-            padding: 10px 20px;
-            margin: 10px;
-            font-size: 16px;
+            padding: 12px 20px;
+            margin: 8px;
+            font-size: 15px;
             cursor: pointer;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             background-color: #ff7043;
             color: white;
         }
@@ -50,6 +60,12 @@ index.html
         #answer {
             font-weight: bold;
             color: #d32f2f;
+            line-height: 1.6;
+        }
+
+        #counter {
+            color: #777;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -61,9 +77,11 @@ index.html
         <h2>Trò chơi: Bí mật Núi lửa</h2>
 
         <img
-            src="https://images.unsplash.com/photo-1508873696983-2df5c920aac9?auto=format&fit=crop&w=600&q=80"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Mayon%20Volcano%20Eruption%202.jpg?width=900"
             alt="Núi lửa phun trào"
         >
+
+        <p id="counter">Sẵn sàng khám phá!</p>
 
         <p id="question">
             Nhấn nút bên dưới để bắt đầu câu hỏi đầu tiên!
@@ -85,16 +103,18 @@ index.html
 
         const questions = [
             {
-                q: "1. Dung nham phun ra từ núi lửa có màu xanh lá cây khi ở trong lòng Trái Đất.",
-                a: "Đáp án: GIẢ. Đá nóng chảy thường có màu đỏ cam khi phát sáng."
+                q: "1. Đá nóng chảy nằm sâu bên trong Trái Đất có màu xanh lá cây.",
+                a: "Đáp án: GIẢ. Magma (macma) thường có màu đỏ cam khi nóng chảy và phát sáng."
             },
+
             {
                 q: "2. Dưới đáy đại dương cũng có các ngọn núi lửa hoạt động.",
-                a: "Đáp án: THẬT. Phần lớn hoạt động núi lửa xảy ra ở dưới đáy đại dương."
+                a: "Đáp án: THẬT. Có rất nhiều hoạt động núi lửa diễn ra dưới đáy đại dương."
             },
+
             {
                 q: "3. Tất cả các ngọn núi lửa trên thế giới đều nằm trên đất liền.",
-                a: "Đáp án: GIẢ. Nhiều ngọn núi lửa nằm ẩn sâu dưới đại dương."
+                a: "Đáp án: GIẢ. Nhiều núi lửa nằm dưới đáy đại dương."
             }
         ];
 
@@ -104,24 +124,40 @@ index.html
             index++;
 
             if (index < questions.length) {
+
                 document.getElementById("question").innerText =
                     questions[index].q;
 
                 document.getElementById("answer").innerText = "";
-            } 
-            else {
+
+                document.getElementById("counter").innerText =
+                    "Câu hỏi " + (index + 1) + " / " + questions.length;
+
+            } else {
+
                 document.getElementById("question").innerText =
-                    "Hết câu hỏi!";
+                    "Chúc mừng! Bạn đã hoàn thành trò chơi!";
 
                 document.getElementById("answer").innerText =
-                    "Hôm nay chúng ta đã cùng khám phá những bí mật thú vị về núi lửa!";
+                    "Hôm nay chúng ta đã khám phá được nhiều bí mật thú vị về núi lửa!";
+
+                document.getElementById("counter").innerText =
+                    "Hoàn thành 3 / 3 câu hỏi";
             }
         }
 
         function showAnswer() {
+
             if (index >= 0 && index < questions.length) {
+
                 document.getElementById("answer").innerText =
                     questions[index].a;
+
+            } else if (index === -1) {
+
+                document.getElementById("answer").innerText =
+                    "Hãy nhấn Bắt đầu trước nhé!";
+
             }
         }
 
