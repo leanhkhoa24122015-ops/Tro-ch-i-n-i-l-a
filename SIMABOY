@@ -1,0 +1,131 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò chơi Núi lửa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background-color: #fff3e0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+            max-width: 500px;
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background-color: #ff7043;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #e64a19;
+        }
+
+        #answer {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>Trò chơi: Bí mật Núi lửa</h2>
+
+        <img
+            src="https://images.unsplash.com/photo-1508873696983-2df5c920aac9?auto=format&fit=crop&w=600&q=80"
+            alt="Núi lửa phun trào"
+        >
+
+        <p id="question">
+            Nhấn nút bên dưới để bắt đầu câu hỏi đầu tiên!
+        </p>
+
+        <button onclick="nextQuestion()">
+            Bắt đầu / Câu tiếp theo
+        </button>
+
+        <button onclick="showAnswer()">
+            Xem đáp án
+        </button>
+
+        <p id="answer"></p>
+
+    </div>
+
+    <script>
+
+        const questions = [
+            {
+                q: "1. Dung nham phun ra từ núi lửa có màu xanh lá cây khi ở trong lòng Trái Đất.",
+                a: "Đáp án: GIẢ. Đá nóng chảy thường có màu đỏ cam khi phát sáng."
+            },
+            {
+                q: "2. Dưới đáy đại dương cũng có các ngọn núi lửa hoạt động.",
+                a: "Đáp án: THẬT. Phần lớn hoạt động núi lửa xảy ra ở dưới đáy đại dương."
+            },
+            {
+                q: "3. Tất cả các ngọn núi lửa trên thế giới đều nằm trên đất liền.",
+                a: "Đáp án: GIẢ. Nhiều ngọn núi lửa nằm ẩn sâu dưới đại dương."
+            }
+        ];
+
+        let index = -1;
+
+        function nextQuestion() {
+            index++;
+
+            if (index < questions.length) {
+                document.getElementById("question").innerText =
+                    questions[index].q;
+
+                document.getElementById("answer").innerText = "";
+            } 
+            else {
+                document.getElementById("question").innerText =
+                    "Hết câu hỏi!";
+
+                document.getElementById("answer").innerText =
+                    "Hôm nay chúng ta đã cùng khám phá những bí mật thú vị về núi lửa!";
+            }
+        }
+
+        function showAnswer() {
+            if (index >= 0 && index < questions.length) {
+                document.getElementById("answer").innerText =
+                    questions[index].a;
+            }
+        }
+
+    </script>
+
+</body>
+</html>
